@@ -1,55 +1,48 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0 (initial version)
+- Added sections: All principles and sections as specified for Todo CLI – Phase 1
+- Removed sections: None
+- Templates requiring updates:
+  - ✅ plan-template.md - Constitution Check section aligns with new principles
+  - ✅ spec-template.md - Requirements section aligns with new principles
+  - ✅ tasks-template.md - Task categorization reflects new principles
+- Follow-up TODOs:
+  - [RATIFICATION_DATE]: Needs actual original adoption date (currently using placeholder)
+-->
+
+# Todo CLI – Phase 1 Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### CLI-First Interface
+The application MUST run as a command-line interface (CLI); Text in/out protocol: stdin/args → stdout, errors → stderr; Support human-readable formats
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### In-Memory Storage
+Data MUST be stored in memory only (no files, no database); Single-user application; No network, web, or API components allowed in Phase-1
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Spec-Driven Development (NON-NEGOTIABLE)
+Code MUST be generated via AI using specifications; No manual coding is allowed outside AI-generated output; Specifications drive all implementation
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Deterministic Operations
+All operations MUST be deterministic; Invalid operations MUST return a clear error message; Task IDs MUST never be reused within a single program execution
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Clean Architecture
+System MUST follow separation of concerns: CLI layer handles user input/output only, Application services handle business logic, Domain models represent core entities, Storage is abstracted behind an in-memory repository
 
-### [PRINCIPLE_6_NAME]
+### Domain Integrity
+A Task represents a single todo item; Each Task MUST have a unique integer ID (auto-incremented), a title (required, non-empty), an optional description, and a completion status (complete or incomplete)
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+No business logic is allowed in the CLI layer; Tasks exist only for the duration of the program runtime; Persistence, authentication, AI, databases, and cloud deployment are explicitly forbidden in Phase-1
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Output Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+CLI output MUST be human-readable; Lists MUST clearly indicate Task ID, Task title, and Completion status; Errors MUST be descriptive and user-friendly
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development practices for Phase-1; Amendments require documentation and approval; All implementations must comply with these principles
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-01 | **Last Amended**: 2025-12-29
